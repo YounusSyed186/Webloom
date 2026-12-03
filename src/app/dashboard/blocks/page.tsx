@@ -245,7 +245,7 @@ export default function BlocksManagementPage() {
                   onClick={() => handleMove(idx, 'up')}
                   title="Move Up"
                   className={clsx(
-                    "p-1.5 rounded-lg border transition-colors disabled:opacity-30",
+                    "min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg border transition-colors disabled:opacity-30",
                     isDark ? "border-[#332B23] hover:bg-[#28211B]" : "border-[#EAE2D3] hover:bg-[#FAF6EE]"
                   )}
                 >
@@ -257,7 +257,7 @@ export default function BlocksManagementPage() {
                   onClick={() => handleMove(idx, 'down')}
                   title="Move Down"
                   className={clsx(
-                    "p-1.5 rounded-lg border transition-colors disabled:opacity-30",
+                    "min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg border transition-colors disabled:opacity-30",
                     isDark ? "border-[#332B23] hover:bg-[#28211B]" : "border-[#EAE2D3] hover:bg-[#FAF6EE]"
                   )}
                 >
@@ -268,7 +268,7 @@ export default function BlocksManagementPage() {
                   onClick={() => handleTogglePinned(block.id)}
                   title={block.isPinned ? "Unpin block" : "Pin block to top"}
                   className={clsx(
-                    "p-1.5 rounded-lg border transition-colors",
+                    "min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg border transition-colors",
                     block.isPinned
                       ? "border-amber-400 text-amber-500 bg-amber-50/10"
                       : isDark ? "border-[#332B23] hover:bg-[#28211B]" : "border-[#EAE2D3] hover:bg-[#FAF6EE]"
@@ -281,7 +281,7 @@ export default function BlocksManagementPage() {
                   onClick={() => handleToggleActive(block.id)}
                   title={block.isActive ? "Hide block" : "Show block"}
                   className={clsx(
-                    "p-1.5 rounded-lg border transition-colors",
+                    "min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg border transition-colors",
                     isDark ? "border-[#332B23] hover:bg-[#28211B]" : "border-[#EAE2D3] hover:bg-[#FAF6EE]"
                   )}
                 >
@@ -291,7 +291,7 @@ export default function BlocksManagementPage() {
                   type="button"
                   onClick={() => handleDelete(block.id)}
                   title="Delete block"
-                  className="p-1.5 rounded-lg border border-red-200 dark:border-red-900/40 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                  className="min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg border border-red-200 dark:border-red-900/40 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                 </button>

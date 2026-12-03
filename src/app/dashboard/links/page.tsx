@@ -185,7 +185,7 @@ function SortableLinkItem({
         <button
           onClick={() => onToggleActive(link.id, !link.isActive)}
           className={clsx(
-            "p-2 rounded-xl border transition-colors cursor-pointer",
+            "min-w-[38px] min-h-[38px] flex items-center justify-center p-2 rounded-xl border transition-colors cursor-pointer",
             link.isActive
               ? isDark
                 ? "text-[#87B99B] bg-[#1C2820] border-[#2E4235] hover:bg-[#25362B]"
@@ -217,7 +217,7 @@ function SortableLinkItem({
         <button
           onClick={() => onEdit(link)}
           className={clsx(
-            "p-2 rounded-xl border transition-colors cursor-pointer",
+            "min-w-[38px] min-h-[38px] flex items-center justify-center p-2 rounded-xl border transition-colors cursor-pointer",
             isDark
               ? "text-[#A89F91] hover:text-[#F4EFE6] bg-[#221C17] hover:bg-[#2C241E] border-[#382F26]"
               : "text-[#6E6254] hover:text-[#1F1A16] bg-[#FAF6EE] hover:bg-[#EFE7DA] border-[#E5DEC9]"
@@ -231,7 +231,7 @@ function SortableLinkItem({
         <button
           onClick={() => onDelete(link.id)}
           className={clsx(
-            "p-2 rounded-xl border transition-colors cursor-pointer",
+            "min-w-[38px] min-h-[38px] flex items-center justify-center p-2 rounded-xl border transition-colors cursor-pointer",
             isDark
               ? "text-red-400 hover:text-red-300 bg-[#2E1815] border-[#4A2622] hover:bg-[#3D1E1A]"
               : "text-red-600 hover:text-red-700 bg-red-50 border-red-200 hover:bg-red-100"

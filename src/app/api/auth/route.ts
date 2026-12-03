@@ -81,44 +81,45 @@ export async function POST(request: NextRequest) {
         return NextResponse.json({ error: profErr?.message || 'Failed to initialize profile.' }, { status: 500 });
       }
 
-      // Create starter link & appearance
-      const { data: linkRows } = await supabaseAdmin
-        .from('links')
-        .insert({
-          profile_id: profileRow.id,
-          title: 'My Latest Project',
-          description: 'Explore my featured work and updates',
-          url: `https://webloom.site/${cleanHandle}`,
-          type: 'url',
-          is_active: true,
-          sort_order: 0,
-          click_count: 0,
-          open_in_new_tab: true,
-        })
-        .select();
-
-      const { data: appRow } = await supabaseAdmin
-        .from('appearance_settings')
-        .insert({
-          profile_id: profileRow.id,
-          theme: DEFAULT_APPEARANCE.theme,
-          background_type: DEFAULT_APPEARANCE.backgroundType,
-          background_color: DEFAULT_APPEARANCE.backgroundColor,
-          background_gradient: DEFAULT_APPEARANCE.backgroundGradient,
-          primary_color: DEFAULT_APPEARANCE.primaryColor,
-          secondary_color: DEFAULT_APPEARANCE.secondaryColor,
-          text_color: DEFAULT_APPEARANCE.textColor,
-          card_color: DEFAULT_APPEARANCE.cardColor,
-          card_text_color: DEFAULT_APPEARANCE.cardTextColor,
-          button_style: DEFAULT_APPEARANCE.buttonStyle,
-          button_radius: DEFAULT_APPEARANCE.buttonRadius,
-          font: DEFAULT_APPEARANCE.font,
-          layout: DEFAULT_APPEARANCE.layout,
-          card_style: DEFAULT_APPEARANCE.cardStyle,
-          animation: DEFAULT_APPEARANCE.animation,
-        })
-        .select()
-        .single();
+      // Create starter link & appearance in parallel
+      const [{ data: linkRows }, { data: appRow }] = await Promise.all([
+        supabaseAdmin
+          .from('links')
+          .insert({
+            profile_id: profileRow.id,
+            title: 'My Latest Project',
+            description: 'Explore my featured work and updates',
+            url: `https://webloom.site/${cleanHandle}`,
+            type: 'url',
+            is_active: true,
+            sort_order: 0,
+            click_count: 0,
+            open_in_new_tab: true,
+          })
+          .select(),
+        supabaseAdmin
+          .from('appearance_settings')
+          .insert({
+            profile_id: profileRow.id,
+            theme: DEFAULT_APPEARANCE.theme,
+            background_type: DEFAULT_APPEARANCE.backgroundType,
+            background_color: DEFAULT_APPEARANCE.backgroundColor,
+            background_gradient: DEFAULT_APPEARANCE.backgroundGradient,
+            primary_color: DEFAULT_APPEARANCE.primaryColor,
+            secondary_color: DEFAULT_APPEARANCE.secondaryColor,
+            text_color: DEFAULT_APPEARANCE.textColor,
+            card_color: DEFAULT_APPEARANCE.cardColor,
+            card_text_color: DEFAULT_APPEARANCE.cardTextColor,
+            button_style: DEFAULT_APPEARANCE.buttonStyle,
+            button_radius: DEFAULT_APPEARANCE.buttonRadius,
+            font: DEFAULT_APPEARANCE.font,
+            layout: DEFAULT_APPEARANCE.layout,
+            card_style: DEFAULT_APPEARANCE.cardStyle,
+            animation: DEFAULT_APPEARANCE.animation,
+          })
+          .select()
+          .single(),
+      ]);
 
       return NextResponse.json({
         user: {

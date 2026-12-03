@@ -57,7 +57,7 @@ export default function StoreManagementPage() {
       productType,
       priceInr: Number(priceInr) || 499,
       priceUsd: Number(priceUsd) || 7,
-      coverImageUrl: coverImageUrl.trim() || 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=80',
+      coverImageUrl: coverImageUrl.trim() || '/generated/villa-courtyard.jpg',
       downloadFileUrl: downloadFileUrl.trim() || '/downloads/sample-package.zip',
       isActive: true,
     });
