@@ -20,6 +20,7 @@ import { BottomRibbonReconstructed } from '@/components/landing/reconstruction/b
 import { WebloomFooter } from '@/components/landing/reconstruction/footer';
 import { AuthModal } from '@/components/auth/auth-modal';
 import { useApp } from '@/lib/context/app-context';
+import { WebloomPreloader } from '@/components/landing/reconstruction/preloader';
 
 function WebloomLandingBody() {
   return (
@@ -77,7 +78,9 @@ function WebloomHomeContent() {
 export default function HomePage() {
   return (
     <WebloomSyncStateProvider>
-      <WebloomHomeContent />
+      <WebloomPreloader>
+        <WebloomHomeContent />
+      </WebloomPreloader>
     </WebloomSyncStateProvider>
   );
 }
