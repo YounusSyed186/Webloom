@@ -45,21 +45,12 @@ export function InsightsAndSharingReconstructed() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 105,
-    damping: 26,
-  });
-
-  const leftCardRotateY = useTransform(smoothScroll, [0.08, 0.42, 0.72, 0.98], [10, 0, 0, -6]);
-  const rightCardRotateY = useTransform(smoothScroll, [0.08, 0.42, 0.72, 0.98], [-10, 0, 0, 6]);
-  const leftCardX = useTransform(smoothScroll, [0.08, 0.42, 0.72, 0.98], [-16, 0, 0, -34]);
-  const rightCardX = useTransform(smoothScroll, [0.08, 0.42, 0.72, 0.98], [16, 0, 0, 34]);
-  const leftCardZ = useTransform(smoothScroll, [0.08, 0.45, 0.95], [24, 20, 8]);
-  const rightCardZ = useTransform(smoothScroll, [0.08, 0.48, 0.95], [-22, 18, 12]);
+  const leftCardRotateY = 0;
+  const rightCardRotateY = 0;
+  const leftCardX = 0;
+  const rightCardX = 0;
+  const leftCardZ = 0;
+  const rightCardZ = 0;
 
   return (
     <section

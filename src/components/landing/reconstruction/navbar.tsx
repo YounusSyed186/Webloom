@@ -174,7 +174,7 @@ export function WebloomNavbar() {
           <MagneticWrapper strength={0.22}>
             <button
               onClick={handleSignup}
-              className={`inline-flex items-center justify-center gap-1 px-4.5 py-1.5 rounded-full text-[12px] font-medium shadow-2xs transition-all hover:scale-[1.03] active:scale-[0.97] ${
+              className={`inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full text-[12px] font-medium shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] ${
                 isDark
                   ? 'bg-[#F4EFE6] hover:bg-white text-[#161310]'
                   : 'bg-[#181614] hover:bg-black text-[#FAF6EE]'

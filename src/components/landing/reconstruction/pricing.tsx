@@ -64,18 +64,9 @@ export function PricingReconstructed() {
     billingCycle: string;
   } | null>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 105,
-    damping: 26,
-  });
-
-  const leftTierRotateY = useTransform(smoothScroll, [0.08, 0.45], [10, 0]);
-  const rightTierRotateY = useTransform(smoothScroll, [0.08, 0.45], [-10, 0]);
-  const centerTierZ = useTransform(smoothScroll, [0.08, 0.48, 0.9], [0, 26, 18]);
+  const leftTierRotateY = 0;
+  const rightTierRotateY = 0;
+  const centerTierZ = 0;
 
   const handlePlanAction = useCallback((plan: FormattedPricingTier) => {
     if (plan.id === 'free') {
@@ -324,7 +315,7 @@ export function PricingReconstructed() {
                 >
                   <span>Yearly</span>
                   <span
-                    className={`text-[10.5px] border px-2 py-0.2 rounded-full font-semibold ${
+                    className={`text-[10.5px] border px-2.5 py-0.5 rounded-full font-semibold ${
                       isDark
                         ? 'bg-[#22301F] text-[#B8D8A8] border-[#364D31]'
                         : 'bg-[#DCE5CE] text-[#2D3B22] border-[#C2CFAF]'
@@ -666,7 +657,7 @@ export function PricingReconstructed() {
                       <button
                         type="button"
                         onClick={() => handlePlanAction(plan)}
-                        className={`w-full h-[40px] sm:h-[42px] rounded-full text-[13px] sm:text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 transition-all hover:scale-[1.01] active:scale-[0.99] ${
+                        className={`w-full h-[40px] sm:h-[42px] px-5 rounded-full text-[13px] sm:text-[13.5px] font-medium inline-flex items-center justify-center gap-1.5 transition-transform duration-150 hover:scale-[1.01] active:scale-[0.99] ${
                           plan.featured
                             ? isDark
                               ? 'bg-[#F4EFE6] hover:bg-white text-[#181410] shadow-md'

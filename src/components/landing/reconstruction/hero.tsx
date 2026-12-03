@@ -1,13 +1,9 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import {
   motion,
   AnimatePresence,
-  useMotionValue,
-  useSpring,
-  useTransform,
-  useScroll,
   useReducedMotion,
 } from 'framer-motion';
 import { SparkleStar } from './sparkle';
@@ -165,73 +161,39 @@ export function HeroReconstructed() {
     toggleNote,
   } = useWebloomSyncState();
   const { setAuthModalMode, setIsAuthModalOpen } = useApp();
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = true; // Keep landing hero calm (only entrance mini-animation)
   const sectionRef = useRef<HTMLElement>(null);
 
   const activeSite =
     SHOWCASE_SITES.find((s) => s.id === activeSiteId) ?? SHOWCASE_SITES[0];
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end start'],
-  });
-  const scrollStageRotateX = useTransform(scrollYProgress, [0, 0.7, 1], [0, 3.5, 5]);
-  const scrollStageY = useTransform(scrollYProgress, [0, 1], [0, 16]);
-  const scrollWingSpreadLeft = useTransform(scrollYProgress, [0, 1], [0, -38]);
-  const scrollWingSpreadRight = useTransform(scrollYProgress, [0, 1], [0, 38]);
-  const scrollLaptopScale = useTransform(scrollYProgress, [0, 0.75, 1], [1, 1.075, 1.11]);
-  const scrollLaptopZ = useTransform(scrollYProgress, [0, 1], [75, 125]);
-  const scrollCopyY = useTransform(scrollYProgress, [0, 0.4, 1], [0, 0, -14]);
+  const scrollStageRotateX = 0;
+  const scrollStageY = 0;
+  const scrollWingSpreadLeft = 0;
+  const scrollWingSpreadRight = 0;
+  const scrollLaptopScale = 1;
+  const scrollLaptopZ = 75;
+  const scrollCopyY = 0;
 
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-
-  const smoothX = useSpring(rawX, { stiffness: 95, damping: 24, mass: 0.7 });
-  const smoothY = useSpring(rawY, { stiffness: 95, damping: 24, mass: 0.7 });
-
-  const bgX = useTransform(smoothX, [-0.5, 0.5], [7, -7]);
-  const bgY = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
-
-  const wallX = useTransform(smoothX, [-0.5, 0.5], [-14, 14]);
-  const wallY = useTransform(smoothY, [-0.5, 0.5], [-9, 9]);
-  const wallRotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
-  const wallRotateX = useTransform(smoothY, [-0.5, 0.5], [4, -4]);
-
-  const textX = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
-
-  const deepPreviewX = useTransform(smoothX, [-0.5, 0.5], [-16, 16]);
-  const deepPreviewY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
-  const deepRotateY = useTransform(smoothX, [-0.5, 0.5], [-6, 6]);
-  const deepRotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
-
-  const midPreviewX = useTransform(smoothX, [-0.5, 0.5], [-24, 24]);
-  const midPreviewY = useTransform(smoothY, [-0.5, 0.5], [-14, 14]);
-  const midRotateY = useTransform(smoothX, [-0.5, 0.5], [-8.5, 8.5]);
-  const midRotateX = useTransform(smoothY, [-0.5, 0.5], [6.5, -6.5]);
-
-  const laptopX = useTransform(smoothX, [-0.5, 0.5], [-12, 12]);
-  const laptopY = useTransform(smoothY, [-0.5, 0.5], [-7, 7]);
-  const laptopRotateY = useTransform(smoothX, [-0.5, 0.5], [-6.5, 6.5]);
-  const laptopRotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
-  const screenGlareX = useTransform(smoothX, [-0.5, 0.5], ['10%', '90%']);
-  const screenGlareY = useTransform(smoothY, [-0.5, 0.5], ['10%', '90%']);
-
-  // Zero-layout-thrash pointer tracking so both Light and Dark Hero instances tilt in lockstep
-  useEffect(() => {
-    if (prefersReducedMotion) return;
-    const onPointerMove = (e: PointerEvent) => {
-      if (window.scrollY > 900) return;
-      if (e.clientY <= 900) {
-        rawX.set(e.clientX / (window.innerWidth || 1440) - 0.5);
-        rawY.set(e.clientY / 860 - 0.5);
-      } else if (rawX.get() !== 0 || rawY.get() !== 0) {
-        rawX.set(0);
-        rawY.set(0);
-      }
-    };
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    return () => window.removeEventListener('pointermove', onPointerMove);
-  }, [prefersReducedMotion, rawX, rawY]);
+  const bgX = 0;
+  const bgY = 0;
+  const wallX = 0;
+  const wallY = 0;
+  const wallRotateY = 0;
+  const wallRotateX = 0;
+  const textX = 0;
+  const deepPreviewX = 0;
+  const deepPreviewY = 0;
+  const deepRotateY = 0;
+  const deepRotateX = 0;
+  const midPreviewX = 0;
+  const midPreviewY = 0;
+  const midRotateY = 0;
+  const midRotateX = 0;
+  const laptopX = 0;
+  const laptopY = 0;
+  const laptopRotateY = 0;
+  const laptopRotateX = 0;
 
   const handleCreate = () => {
     setAuthModalMode('signup');
@@ -617,7 +579,7 @@ export function HeroReconstructed() {
             <MagneticWrapper strength={0.22}>
               <button
                 onClick={handleCreate}
-                className={`inline-flex items-center justify-center gap-2 h-[38px] sm:h-[42px] px-5.5 sm:px-7 rounded-full text-[13px] sm:text-[14px] font-medium shadow-md transition-all hover:scale-[1.03] active:scale-[0.98] ${
+                className={`inline-flex items-center justify-center gap-2 h-[40px] sm:h-[44px] px-6 sm:px-7 rounded-full text-[13px] sm:text-[14px] font-medium shadow-md transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap ${
                   isDark
                     ? 'bg-[#F4EFE6] hover:bg-white text-[#161310]'
                     : 'bg-[#181614] hover:bg-black text-[#FAF6EE]'
@@ -631,7 +593,7 @@ export function HeroReconstructed() {
             <MagneticWrapper strength={0.18}>
               <a
                 href="#templates"
-                className={`inline-flex items-center justify-center border h-[38px] sm:h-[42px] px-5.5 sm:px-6.5 rounded-full text-[13px] sm:text-[14px] font-medium shadow-2xs transition-all hover:scale-[1.02] ${
+                className={`inline-flex items-center justify-center border h-[40px] sm:h-[44px] px-6 sm:px-7 rounded-full text-[13px] sm:text-[14px] font-medium shadow-sm transition-transform duration-150 hover:scale-[1.02] whitespace-nowrap ${
                   isDark
                     ? 'bg-[#241E19]/90 hover:bg-[#2F2721] border-[#4A3E33] text-[#F4EFE6]'
                     : 'bg-[#FAF5EB]/90 hover:bg-white border-[#B8AC99] text-[#1F1A16] hover:border-[#8C7F6D]'
@@ -1013,20 +975,6 @@ export function HeroReconstructed() {
               {/* Laptop Screen Lid / Bezel */}
               <div className="w-[92%] bg-[#161616] rounded-t-[16px] sm:rounded-t-[20px] p-[7px] sm:p-[9px] pb-[10px] sm:pb-[12px] shadow-[0_26px_60px_rgba(12,8,4,0.62)] border border-[#32302E] relative overflow-hidden">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#2C2C2C] mx-auto mb-1" />
-
-                {!prefersReducedMotion && (
-                  <motion.div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-0 z-30 opacity-30"
-                    style={{
-                      background: useTransform(
-                        [screenGlareX, screenGlareY],
-                        ([gx, gy]) =>
-                          `radial-gradient(circle at ${gx} ${gy}, rgba(255,244,214,0.38) 0%, rgba(255,244,214,0) 58%)`
-                      ),
-                    }}
-                  />
-                )}
 
                 {/* Inner Webloom Studio Application Screen */}
                 <div

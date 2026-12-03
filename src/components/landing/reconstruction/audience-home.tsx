@@ -79,29 +79,16 @@ export function AudienceHomeReconstructed() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 105,
-    damping: 26,
-  });
-
-  const farHillsY = useTransform(smoothScroll, [0, 0.5, 1], [-16, 0, 14]);
-  const farHillsScale = useTransform(smoothScroll, [0, 0.5, 1], [1.05, 1.01, 1.04]);
-
-  const cloudLeftX = useTransform(smoothScroll, [0, 1], [-18, 24]);
-  const cloudRightX = useTransform(smoothScroll, [0, 1], [22, -20]);
-
-  const cottageY = useTransform(smoothScroll, [0, 0.5, 1], [-12, 0, 10]);
-  const cottageScale = useTransform(smoothScroll, [0, 0.5, 1], [1.04, 1.01, 1.055]);
-
-  const groveY = useTransform(smoothScroll, [0, 0.5, 1], [-10, 0, 8]);
-  const groveScale = useTransform(smoothScroll, [0, 0.5, 1], [1.04, 1.01, 1.065]);
-
-  const foregroundRotateX = useTransform(smoothScroll, [0, 0.45, 1], [7, 0, -3.5]);
-  const foregroundY = useTransform(smoothScroll, [0, 0.45, 1], [18, 0, -12]);
+  const farHillsY = 0;
+  const farHillsScale = 1;
+  const cloudLeftX = 0;
+  const cloudRightX = 0;
+  const cottageY = 0;
+  const cottageScale = 1;
+  const groveY = 0;
+  const groveScale = 1;
+  const foregroundRotateX = 0;
+  const foregroundY = 0;
 
   return (
     <section

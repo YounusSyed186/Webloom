@@ -143,7 +143,7 @@ export function FAQReconstructed() {
                         setAuthModalMode('signup');
                         setIsAuthModalOpen(true);
                       }}
-                      className={`mt-3.5 inline-flex items-center gap-1.5 px-4.5 py-1.5 rounded-full text-[12px] font-medium shadow-xs transition-transform hover:scale-[1.02] ${
+                      className={`mt-3.5 inline-flex items-center gap-1.5 px-5 py-2 rounded-full text-[12px] font-medium shadow-sm transition-transform duration-150 hover:scale-[1.02] ${
                         isDark
                           ? 'bg-[#F4EFE6] hover:bg-white text-[#181410]'
                           : 'bg-[#181614] hover:bg-black text-[#FAF6EE]'

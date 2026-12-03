@@ -87,39 +87,15 @@ export function WhatYouCanBuildReconstructed() {
   const sectionRef = useRef<HTMLElement>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 105,
-    damping: 26,
-  });
-
-  const leftCardSpreadX = useTransform(smoothScroll, [0.1, 0.45], [8, -4]);
-  const rightSketchSpreadX = useTransform(smoothScroll, [0.1, 0.45], [-8, 6]);
-  const polaroidLiftY = useTransform(smoothScroll, [0.1, 0.5, 0.9], [14, -4, -12]);
-
-  const card0X = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [-16, 0, 0, 48]);
-  const card1X = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [-6, 0, 0, -14]);
-  const card2X = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [6, 0, 0, -76]);
-  const card3X = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [16, 0, 0, -138]);
-
-  const card0Z = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [-26, 0, 0, 22]);
-  const card1Z = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [18, 0, 0, 8]);
-  const card2Z = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [-16, 0, 0, -10]);
-  const card3Z = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [22, 0, 0, -26]);
-
-  const card0RotZ = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [-3.5, 0, 0, -2]);
-  const card1RotZ = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [2.5, 0, 0, 1]);
-  const card2RotZ = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [-2.5, 0, 0, -1.5]);
-  const card3RotZ = useTransform(smoothScroll, [0.05, 0.38, 0.72, 0.98], [3.5, 0, 0, -3]);
+  const leftCardSpreadX = 0;
+  const rightSketchSpreadX = 0;
+  const polaroidLiftY = 0;
 
   const cardTransforms = [
-    { x: card0X, z: card0Z, rotateZ: card0RotZ },
-    { x: card1X, z: card1Z, rotateZ: card1RotZ },
-    { x: card2X, z: card2Z, rotateZ: card2RotZ },
-    { x: card3X, z: card3Z, rotateZ: card3RotZ },
+    { x: 0, z: 0, rotateZ: 0 },
+    { x: 0, z: 0, rotateZ: 0 },
+    { x: 0, z: 0, rotateZ: 0 },
+    { x: 0, z: 0, rotateZ: 0 },
   ];
 
   return (

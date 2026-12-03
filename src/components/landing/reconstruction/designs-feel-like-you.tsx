@@ -66,25 +66,16 @@ export function DesignsFeelLikeYouReconstructed() {
   const prefersReducedMotion = useReducedMotion();
   const activeTemplate = TEMPLATES[selectedTemplateIdx] ?? TEMPLATES[0];
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  });
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 105,
-    damping: 26,
-  });
+  const backWindowZ = -32;
+  const backWindowX = -4;
+  const backWindowRotate = -3;
 
-  const backWindowZ = useTransform(smoothScroll, [0.1, 0.5, 0.9], [-24, -52, -60]);
-  const backWindowX = useTransform(smoothScroll, [0.1, 0.5, 0.9], [8, -8, -12]);
-  const backWindowRotate = useTransform(smoothScroll, [0.1, 0.5, 0.9], [-2, -4.8, -5.5]);
+  const midWindowZ = -16;
+  const midWindowX = -2;
+  const midWindowRotate = -1.5;
 
-  const midWindowZ = useTransform(smoothScroll, [0.1, 0.5, 0.9], [-12, -26, -30]);
-  const midWindowX = useTransform(smoothScroll, [0.1, 0.5, 0.9], [4, -3, -5]);
-  const midWindowRotate = useTransform(smoothScroll, [0.1, 0.5, 0.9], [-1, -2.2, -2.8]);
-
-  const frontWindowZ = useTransform(smoothScroll, [0.1, 0.5, 0.95], [12, 26, 44]);
-  const frontWindowScale = useTransform(smoothScroll, [0.1, 0.5, 0.95], [0.96, 1, 1.055]);
+  const frontWindowZ = 0;
+  const frontWindowScale = 1;
 
   return (
     <section

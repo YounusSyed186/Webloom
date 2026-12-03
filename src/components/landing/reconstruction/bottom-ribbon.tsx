@@ -1,13 +1,6 @@
 'use client';
 
-import React, { useRef } from 'react';
-import {
-  motion,
-  useScroll,
-  useSpring,
-  useTransform,
-  useReducedMotion,
-} from 'framer-motion';
+import React from 'react';
 import { Tilt3DCard, MagneticWrapper } from './motion-primitives';
 import { useWebloomTheme } from './webloom-dual-theme-context';
 import { getThemeAsset } from '@/lib/webloom-theme-assets';
@@ -16,22 +9,7 @@ import { useApp } from '@/lib/context/app-context';
 export function BottomRibbonReconstructed() {
   const theme = useWebloomTheme();
   const isDark = theme === 'dark';
-  const sectionRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = useReducedMotion();
   const { setAuthModalMode, setIsAuthModalOpen } = useApp();
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 95%', 'end 50%'],
-  });
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 110,
-    damping: 26,
-  });
-
-  const ribbonRotateX = useTransform(smoothScroll, [0, 0.65, 1], [12, 0, 0]);
-  const ribbonScale = useTransform(smoothScroll, [0, 0.65, 1], [1.035, 1, 1]);
-  const ribbonY = useTransform(smoothScroll, [0, 0.65, 1], [18, 0, 0]);
 
   const handleStart = () => {
     setAuthModalMode('signup');
@@ -40,24 +18,10 @@ export function BottomRibbonReconstructed() {
 
   return (
     <section
-      ref={sectionRef}
       id="finale-ribbon"
-      style={{ perspective: 1300 }}
       className="w-full py-6 sm:py-8 md:py-10 select-none overflow-hidden"
     >
-      <motion.div
-        style={
-          prefersReducedMotion
-            ? undefined
-            : {
-                rotateX: ribbonRotateX,
-                scale: ribbonScale,
-                y: ribbonY,
-                transformStyle: 'preserve-3d',
-              }
-        }
-        className="max-w-5xl mx-auto px-4 sm:px-8"
-      >
+      <div className="max-w-5xl mx-auto px-4 sm:px-8">
         {/* Desktop & Tablet: High-Res Handmade Cotton-Rag Lavender Deckle-Edge Paper Banner */}
         <Tilt3DCard
           maxTilt={3.5}
@@ -79,10 +43,8 @@ export function BottomRibbonReconstructed() {
             style={{ transform: 'translateZ(26px)' }}
             className="absolute right-[2.5%] top-0 bottom-0 w-36 z-20 pointer-events-none"
           >
-            <motion.div
-              animate={{ rotate: [12, 13.8, 12], y: [0, -2, 0] }}
-              transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-              className={`absolute right-3 top-1 w-[62px] h-[76px] p-1.5 border ${
+            <div
+              className={`absolute right-3 top-1 w-[62px] h-[76px] p-1.5 border rotate-12 ${
                 isDark
                   ? 'bg-[#2C241E] border-[#4A3D31] shadow-[0_10px_22px_rgba(0,0,0,0.55)]'
                   : 'bg-[#FAF3E4] border-[#D9CCB6] shadow-[0_8px_18px_rgba(35,25,15,0.16)]'
@@ -113,7 +75,7 @@ export function BottomRibbonReconstructed() {
                   <circle cx="20" cy="15" r="3" fill="#E5B84B" />
                 </svg>
               </div>
-            </motion.div>
+            </div>
 
             {/* Wavy Cancellation Postmark Lines at Bottom-Right */}
             <svg
@@ -221,7 +183,7 @@ export function BottomRibbonReconstructed() {
             <span className="text-[11px] font-sans">↗</span>
           </button>
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

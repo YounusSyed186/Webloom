@@ -83,24 +83,10 @@ export function HowItWorksReconstructed() {
   const prefersReducedMotion = useReducedMotion();
   const { setAuthModalMode, setIsAuthModalOpen } = useApp();
 
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start 85%', 'end 20%'],
-  });
-  const smoothScroll = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 24,
-  });
-  const threadProgress = useTransform(smoothScroll, [0.15, 0.65], [0, 1]);
-
-  const step0Z = useTransform(smoothScroll, [0.05, 0.45, 0.85], [26, 18, 8]);
-  const step1Z = useTransform(smoothScroll, [0.1, 0.5, 0.88], [-6, 16, 12]);
-  const step2Z = useTransform(smoothScroll, [0.15, 0.6, 0.92], [-34, 24, 28]);
-  const stepZPlanes = [step0Z, step1Z, step2Z];
-
-  const emergingLinkY = useTransform(smoothScroll, [0.52, 0.95], [-10, 26]);
-  const emergingLinkOpacity = useTransform(smoothScroll, [0.48, 0.68, 0.98], [0, 1, 1]);
-  const emergingLinkScale = useTransform(smoothScroll, [0.52, 0.88], [0.92, 1.02]);
+  const stepZPlanes = [0, 0, 0];
+  const emergingLinkY = 0;
+  const emergingLinkOpacity = 1;
+  const emergingLinkScale = 1;
 
   const handleClaim = (e: React.FormEvent) => {
     e.preventDefault();
@@ -190,7 +176,7 @@ export function HowItWorksReconstructed() {
           <MagneticWrapper strength={0.2}>
             <button
               type="submit"
-              className={`inline-flex items-center gap-1.5 h-[36px] sm:h-[38px] px-4.5 sm:px-5.5 rounded-full text-[12px] sm:text-[13px] font-medium shrink-0 transition-transform hover:scale-[1.02] active:scale-[0.98] ${
+              className={`inline-flex items-center gap-1.5 h-[38px] sm:h-[40px] px-5 sm:px-6 rounded-full text-[12px] sm:text-[13px] font-medium shrink-0 whitespace-nowrap transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] ${
                 isDark
                   ? 'bg-[#F4EFE6] hover:bg-white text-[#161310]'
                   : 'bg-[#181614] hover:bg-black text-[#FAF6EE]'
@@ -216,13 +202,11 @@ export function HowItWorksReconstructed() {
               strokeWidth="1.5"
               strokeDasharray="4 5"
             />
-            <motion.path
+            <path
               d="M10 28 C 180 6, 360 50, 710 28"
               stroke={isDark ? '#E6B86A' : '#C89D54'}
               strokeWidth="2"
               strokeLinecap="round"
-              pathLength={prefersReducedMotion ? 1 : undefined}
-              style={prefersReducedMotion ? undefined : { pathLength: threadProgress }}
             />
           </svg>
 
