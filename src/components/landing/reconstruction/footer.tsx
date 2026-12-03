@@ -58,6 +58,22 @@ export function WebloomFooter() {
           >
             Pricing
           </Link>
+          <Link
+            href="/privacy"
+            className={`transition-colors ${
+              isDark ? 'hover:text-[#F4EFE6]' : 'hover:text-black'
+            }`}
+          >
+            Privacy
+          </Link>
+          <Link
+            href="/terms"
+            className={`transition-colors ${
+              isDark ? 'hover:text-[#F4EFE6]' : 'hover:text-black'
+            }`}
+          >
+            Terms
+          </Link>
           <span className={isDark ? 'text-[#4A3E33]' : 'text-[#D5CAA8]'}>·</span>
           <span>© {new Date().getFullYear()} Webloom</span>
         </div>

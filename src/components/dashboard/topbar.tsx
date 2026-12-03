@@ -62,7 +62,7 @@ export function Topbar({ onMobileMenuToggle }: TopbarProps) {
         <div className="flex items-center gap-3">
           <button
             onClick={onMobileMenuToggle}
-            className={`md:hidden p-2 rounded-xl transition-colors ${
+            className={`md:hidden min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-xl transition-colors ${
               isDark
                 ? 'text-[#A89F91] hover:text-[#F4EFE6] hover:bg-[#26201B]'
                 : 'text-[#6E6254] hover:text-[#1F1A16] hover:bg-[#F6F0E4]'
@@ -136,7 +136,7 @@ export function Topbar({ onMobileMenuToggle }: TopbarProps) {
             onClick={toggleThemeMode}
             aria-label={`Switch to ${isDark ? 'light' : 'dark'} mode`}
             title={`Switch to ${isDark ? 'light' : 'dark'} mode`}
-            className={`p-2 rounded-xl border transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
+            className={`min-w-[40px] min-h-[40px] flex items-center justify-center p-2 rounded-xl border transition-all duration-200 hover:scale-105 active:scale-95 cursor-pointer ${
               isDark
                 ? 'bg-[#26201B] hover:bg-[#342B24] border-[#3E332A] text-[#F7DC6F]'
                 : 'bg-[#F6F0E4] hover:bg-[#EAE2D3] border-[#E5DEC9] text-[#5A4D3E]'
@@ -174,7 +174,7 @@ export function Topbar({ onMobileMenuToggle }: TopbarProps) {
           {/* Share Modal Trigger */}
           <button
             onClick={() => setIsShareOpen(true)}
-            className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-xl border transition-colors ${
+            className={`inline-flex items-center justify-center gap-1.5 min-w-[40px] min-h-[40px] text-xs font-medium px-3 py-1.5 rounded-xl border transition-colors ${
               isDark
                 ? 'bg-[#221C17] border-[#382F26] text-[#F4EFE6] hover:bg-[#2C241E]'
                 : 'bg-[#F6F0E4] border-[#E5DEC9] text-[#1F1A16] hover:bg-[#EFE7DA]'

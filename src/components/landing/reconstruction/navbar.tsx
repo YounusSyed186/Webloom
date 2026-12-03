@@ -89,7 +89,7 @@ export function WebloomNavbar() {
         {/* Desktop Nav Links with Animated Sliding Pill */}
         <nav
           onMouseLeave={() => setHoveredNav(null)}
-          className={`hidden md:flex items-center gap-2 text-[13px] font-medium ${
+          className={`hidden lg:flex items-center gap-2 text-[13px] font-medium ${
             isDark ? 'text-[#DFD5C7]' : 'text-[#221E1B]'
           }`}
         >
@@ -185,12 +185,12 @@ export function WebloomNavbar() {
             </button>
           </MagneticWrapper>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile & Tablet Menu Toggle */}
           <button
             type="button"
             aria-label="Toggle navigation menu"
             onClick={() => setMobileMenuOpen((v) => !v)}
-            className={`md:hidden w-8 h-8 rounded-full flex flex-col items-center justify-center gap-1 ${
+            className={`lg:hidden min-w-[40px] min-h-[40px] rounded-full flex flex-col items-center justify-center gap-1 ${
               isDark
                 ? 'bg-[#26201B] border border-[#3E332A] text-[#F4EFE6]'
                 : 'bg-[#EFE4D4]/80 border border-[#DFD0BC] text-[#1F1A16]'

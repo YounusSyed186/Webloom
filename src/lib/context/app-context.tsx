@@ -219,21 +219,52 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 
   // --- AUTH ACTIONS ---
   const login = useCallback(async (email: string, password?: string) => {
-    const res = LinkedTreeStore.login(email, password);
-    setUser(res.user);
-    reloadAll(res.profile.id, timeRange);
+    const cleanEmail = email.trim().toLowerCase();
+    if (cleanEmail === 'demo@webloom.site') {
+      const res = LinkedTreeStore.login(email, password);
+      setUser(res.user);
+      reloadAll(res.profile.id, timeRange);
+      return;
+    }
+
+    const resp = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'login', email: cleanEmail, password }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      throw new Error(data.error || 'Authentication failed.');
+    }
+    LinkedTreeStore.hydrateFromCloud(data);
+    setUser(data.user);
+    reloadAll(data.profile.id, timeRange);
   }, [reloadAll, timeRange]);
 
   const signup = useCallback(async (email: string, password?: string, username?: string, displayName?: string) => {
-    const res = LinkedTreeStore.signup(email, password, username, displayName);
-    setUser(res.user);
-    reloadAll(res.profile.id, timeRange);
+    const cleanEmail = email.trim().toLowerCase();
+    const resp = await fetch('/api/auth', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'signup', email: cleanEmail, password, username, displayName }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) {
+      throw new Error(data.error || 'Registration failed.');
+    }
+    LinkedTreeStore.hydrateFromCloud(data);
+    setUser(data.user);
+    reloadAll(data.profile.id, timeRange);
   }, [reloadAll, timeRange]);
 
   const logout = useCallback(() => {
     LinkedTreeStore.setCurrentUser(null);
     setUser(null);
-    reloadAll(undefined, timeRange);
+    if (typeof window !== 'undefined') {
+      window.location.href = '/';
+    } else {
+      reloadAll(undefined, timeRange);
+    }
   }, [reloadAll, timeRange]);
 
   // --- PROFILE ACTIONS ---
@@ -271,7 +302,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setLinksState(prev => {
       const newLink: Link = {
         ...linkData,
-        id: `link_${Date.now()}`,
+        id: (typeof crypto !== 'undefined' && crypto.randomUUID) ? crypto.randomUUID() : `link_${Date.now()}`,
         profileId: profile.id,
         clickCount: 0,
         createdAt: new Date().toISOString(),

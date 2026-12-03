@@ -153,12 +153,12 @@ export function AuthModal({ isOpen, onClose, initialMode = 'signin' }: AuthModal
           <div className={clsx("p-1.5 rounded-lg shrink-0", isDark ? "bg-[#332B23] text-[#E6B86A]" : "bg-[#EDE4D3] text-[#967137]")}>
             <Zap className="w-3.5 h-3.5 fill-current" />
           </div>
-          <div className="truncate">
-            <p className={clsx("text-[12px] font-medium leading-none truncate", isDark ? "text-[#F4EFE6]" : "text-[#1F1A16]")}>
+          <div>
+            <p className={clsx("text-[12px] font-medium leading-none", isDark ? "text-[#F4EFE6]" : "text-[#1F1A16]")}>
               Exploring Webloom first?
             </p>
-            <p className={clsx("text-[11px] font-mono mt-0.5", isDark ? "text-[#A89F91]" : "text-[#8E8272]")}>
-              Preloaded with links, store & studio
+            <p className={clsx("text-[11px] font-mono mt-1", isDark ? "text-[#A89F91]" : "text-[#8E8272]")}>
+              Instant creator sandbox
             </p>
           </div>
         </div>

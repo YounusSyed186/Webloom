@@ -647,6 +647,46 @@ export default function SettingsPage() {
           </div>
         </div>
       )}
+      {/* Help & Support Section */}
+      <div
+        id="support"
+        className={clsx(
+          "rounded-3xl border p-6 space-y-3 transition-colors",
+          isDark
+            ? "bg-[#1E1915] border-[#332B23]"
+            : "bg-[#FAF6EE] border-[#E5DEC9]"
+        )}
+      >
+        <h3 className="text-sm font-serif font-semibold">Help &amp; Support</h3>
+        <p className={clsx("text-xs leading-relaxed", isDark ? "text-[#A89F91]" : "text-[#6E6254]")}>
+          Need assistance setting up your custom handle, digital storefront, or Razorpay payouts? Reach our creator support team or review our legal policies.
+        </p>
+        <div className="flex flex-wrap items-center gap-3 pt-1">
+          <a
+            href="mailto:support@webloom.site"
+            className={clsx(
+              "inline-flex items-center px-4 py-2 rounded-xl text-xs font-medium border transition-colors",
+              isDark
+                ? "bg-[#26201B] border-[#3E342B] text-[#E6B86A] hover:bg-[#2F2721]"
+                : "bg-[#F6F0E4] border-[#DACBB4] text-[#1F1A16] hover:bg-[#EFE7DA]"
+            )}
+          >
+            Email support@webloom.site
+          </a>
+          <a
+            href="/privacy"
+            className={clsx("text-xs hover:underline", isDark ? "text-[#A89F91]" : "text-[#6E6254]")}
+          >
+            Privacy Policy
+          </a>
+          <a
+            href="/terms"
+            className={clsx("text-xs hover:underline", isDark ? "text-[#A89F91]" : "text-[#6E6254]")}
+          >
+            Terms of Service
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

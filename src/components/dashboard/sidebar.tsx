@@ -22,7 +22,8 @@ import {
   Users,
   Calendar,
   Wand2,
-  ShieldCheck
+  ShieldCheck,
+  LifeBuoy
 } from 'lucide-react';
 import { useApp } from '@/lib/context/app-context';
 import { clsx } from 'clsx';
@@ -59,6 +60,7 @@ export function Sidebar() {
 
   const secondaryItems = [
     { label: 'Settings', href: '/dashboard/settings', icon: Settings },
+    { label: 'Help & Support', href: '/dashboard/settings#support', icon: LifeBuoy },
     { label: 'Admin Portal', href: '/admin', icon: ShieldCheck },
   ];
 

@@ -38,6 +38,8 @@ import { aggregateAnalytics } from './analytics';
 import { normalizeUsername, validateUsername } from './validation';
 
 const STORAGE_PREFIX = 'linked_tree_v2_';
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const ensureUuid = (id?: string) => (id && UUID_RE.test(id) ? id : (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : undefined));
 
 const KEYS = {
   CURRENT_USER: `${STORAGE_PREFIX}current_user`,
@@ -213,6 +215,38 @@ export class LinkedTreeStore {
 
   public static setCurrentUser(user: User | null): void {
     this.setStored(KEYS.CURRENT_USER, user);
+  }
+
+  public static hydrateFromCloud(payload: {
+    user: User;
+    profile: Profile;
+    links?: Link[];
+    socialLinks?: SocialLink[];
+    projects?: Project[];
+    appearance?: AppearanceSettings;
+  }): void {
+    this.ensureInitialized();
+    const users = this.getStored<Record<string, User>>(KEYS.USERS, {});
+    const profiles = this.getStored<Record<string, Profile>>(KEYS.PROFILES, {});
+    const linksMap = this.getStored<Record<string, Link[]>>(KEYS.LINKS, {});
+    const socialsMap = this.getStored<Record<string, SocialLink[]>>(KEYS.SOCIAL_LINKS, {});
+    const projectsMap = this.getStored<Record<string, Project[]>>(KEYS.PROJECTS, {});
+    const appearanceMap = this.getStored<Record<string, AppearanceSettings>>(KEYS.APPEARANCE, {});
+
+    users[payload.user.id] = payload.user;
+    profiles[payload.profile.id] = payload.profile;
+    if (payload.links) linksMap[payload.profile.id] = payload.links;
+    if (payload.socialLinks) socialsMap[payload.profile.id] = payload.socialLinks;
+    if (payload.projects) projectsMap[payload.profile.id] = payload.projects;
+    if (payload.appearance) appearanceMap[payload.profile.id] = payload.appearance;
+
+    this.setStored(KEYS.USERS, users);
+    this.setStored(KEYS.PROFILES, profiles);
+    this.setStored(KEYS.LINKS, linksMap);
+    this.setStored(KEYS.SOCIAL_LINKS, socialsMap);
+    this.setStored(KEYS.PROJECTS, projectsMap);
+    this.setStored(KEYS.APPEARANCE, appearanceMap);
+    this.setCurrentUser(payload.user);
   }
 
   public static seedDemoData(targetProfileId?: string): void {
@@ -924,18 +958,19 @@ export class LinkedTreeStore {
     events.push(event);
     this.setStored(KEYS.EVENTS, events);
 
-    // Sync to Supabase analytics_events table
-    if (isSupabaseConfigured) {
-      try {
-        supabase.from('analytics_events').insert({
-          profile_id: event.profileId,
-          event_type: event.eventType,
+    // Track via internal API route (prevents browser PostgREST 400s on non-UUID demo IDs)
+    if (typeof fetch !== 'undefined') {
+      fetch('/api/analytics/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          profileId: event.profileId,
+          eventType: event.eventType,
           referrer: event.referrer,
           device: event.device,
           country: event.country,
-          timestamp: event.timestamp,
-        }).then(() => {});
-      } catch {}
+        }),
+      }).catch(() => {});
     }
   }
 
@@ -963,17 +998,17 @@ export class LinkedTreeStore {
     events.push(event);
     this.setStored(KEYS.EVENTS, events);
 
-    // Sync to Supabase
-    if (isSupabaseConfigured) {
-      try {
-        supabase.from('analytics_events').insert({
-          profile_id: pid,
-          link_id: linkId,
-          event_type: 'LINK_CLICK',
-          timestamp: event.timestamp,
-        }).then(() => {});
-        supabase.rpc('increment_link_clicks', { link_id: linkId }).then(() => {});
-      } catch {}
+    // Track via internal API route
+    if (typeof fetch !== 'undefined') {
+      fetch('/api/analytics/track', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          profileId: pid,
+          linkId,
+          eventType: 'LINK_CLICK',
+        }),
+      }).catch(() => {});
     }
   }
 
@@ -1086,7 +1121,7 @@ export class LinkedTreeStore {
 
   // --- SUPABASE BACKGROUND SYNC WITH RESILIENT ERROR TOLERANCE ---
   private static async syncProfileToSupabase(profile: Profile) {
-    if (!isSupabaseConfigured) return;
+    if (!isSupabaseConfigured || !UUID_RE.test(profile.id)) return;
     try {
       await supabase.from('profiles').upsert({
         id: profile.id,
@@ -1111,10 +1146,10 @@ export class LinkedTreeStore {
   }
 
   private static async syncLinksToSupabase(links: Link[], profileId: string) {
-    if (!isSupabaseConfigured) return;
+    if (!isSupabaseConfigured || !UUID_RE.test(profileId)) return;
     try {
       const records = links.map(l => ({
-        id: l.id,
+        id: ensureUuid(l.id),
         profile_id: profileId,
         title: l.title,
         description: l.description,
@@ -1136,10 +1171,10 @@ export class LinkedTreeStore {
   }
 
   private static async syncSocialsToSupabase(socials: SocialLink[], profileId: string) {
-    if (!isSupabaseConfigured) return;
+    if (!isSupabaseConfigured || !UUID_RE.test(profileId)) return;
     try {
       const records = socials.map(s => ({
-        id: s.id,
+        id: ensureUuid(s.id),
         profile_id: profileId,
         platform: s.platform,
         url: s.url,
@@ -1152,10 +1187,10 @@ export class LinkedTreeStore {
   }
 
   private static async syncProjectsToSupabase(projects: Project[], profileId: string) {
-    if (!isSupabaseConfigured) return;
+    if (!isSupabaseConfigured || !UUID_RE.test(profileId)) return;
     try {
       const records = projects.map(p => ({
-        id: p.id,
+        id: ensureUuid(p.id),
         profile_id: profileId,
         title: p.title,
         description: p.description,
@@ -1174,10 +1209,10 @@ export class LinkedTreeStore {
   }
 
   private static async syncAppearanceToSupabase(appearance: AppearanceSettings) {
-    if (!isSupabaseConfigured) return;
+    if (!isSupabaseConfigured || !UUID_RE.test(appearance.profileId)) return;
     try {
       await supabase.from('appearance_settings').upsert({
-        id: appearance.id,
+        id: ensureUuid(appearance.id),
         profile_id: appearance.profileId,
         theme: appearance.theme,
         background_type: appearance.backgroundType,
