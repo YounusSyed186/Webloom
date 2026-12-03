@@ -1,11 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@supabase/supabase-js';
-import { supabaseAdmin } from '@/lib/supabase/server';
+import { supabaseAdmin, supabaseUrl, supabasePublishableKey } from '@/lib/supabase/server';
 import { normalizeUsername, validateUsername } from '@/lib/validation';
 import { DEFAULT_APPEARANCE } from '@/lib/themes';
-
-const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || '';
-const supabasePublishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY || '';
 
 export async function POST(request: NextRequest) {
   try {
