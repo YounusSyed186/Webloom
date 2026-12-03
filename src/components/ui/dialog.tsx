@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { X } from 'lucide-react';
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
@@ -52,34 +51,26 @@ export function Dialog({
     '2xl': 'max-w-2xl',
   };
 
-  return (
-    <AnimatePresence>
-      {isOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
-          {/* Backdrop */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 bg-black/60 backdrop-blur-xs"
-            onClick={onClose}
-          />
+  if (!isOpen) return null;
 
-          {/* Modal Panel */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95, y: 10 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.95, y: 10 }}
-            transition={{ type: 'spring', damping: 25, stiffness: 320 }}
-            className={twMerge(
-              clsx(
-                "relative w-full bg-[#FAF6EE] dark:bg-[#1E1915] border border-[#DACBB4] dark:border-[#3E342A] rounded-2xl shadow-2xl p-6 overflow-hidden z-10 my-8 text-[#1F1A16] dark:text-[#F4EFE6] transition-colors duration-200",
-                maxWidthClasses[maxWidth],
-                className
-              )
-            )}
-          >
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      {/* Backdrop */}
+      <div
+        className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+        onClick={onClose}
+      />
+
+      {/* Modal Panel */}
+      <div
+        className={twMerge(
+          clsx(
+            "relative w-full bg-[#FAF6EE] dark:bg-[#1E1915] border border-[#DACBB4] dark:border-[#3E342A] rounded-2xl shadow-2xl p-6 overflow-hidden z-10 my-8 text-[#1F1A16] dark:text-[#F4EFE6] transition-colors duration-200",
+            maxWidthClasses[maxWidth],
+            className
+          )
+        )}
+      >
             {/* Header */}
             <div className="flex items-start justify-between gap-4 mb-5">
               <div>
@@ -97,10 +88,8 @@ export function Dialog({
 
             {/* Content */}
             <div>{children}</div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+      </div>
+    </div>
   );
 }
 
