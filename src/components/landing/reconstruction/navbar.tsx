@@ -56,9 +56,9 @@ export function WebloomNavbar() {
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 select-none ${
         scrolled
           ? isDark
-            ? 'bg-[#161310]/90 backdrop-blur-md border-b border-[#332B23]/85 shadow-[0_4px_20px_rgba(0,0,0,0.35)] h-13'
-            : 'bg-[#FAF6EE]/88 backdrop-blur-md border-b border-[#E4D8C5]/75 shadow-[0_4px_20px_rgba(38,28,18,0.05)] h-13'
-          : 'bg-transparent h-14'
+            ? 'bg-[#161310]/92 backdrop-blur-md border-b border-[#332B23]/85 shadow-[0_4px_20px_rgba(0,0,0,0.35)] h-16'
+            : 'bg-[#FAF6EE]/92 backdrop-blur-md border-b border-[#E4D8C5]/75 shadow-[0_4px_20px_rgba(38,28,18,0.05)] h-16'
+          : 'bg-transparent h-[72px]'
       }`}
     >
       <div
