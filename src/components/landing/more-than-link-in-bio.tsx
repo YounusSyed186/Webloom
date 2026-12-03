@@ -59,7 +59,7 @@ export function MoreThanLinkInBioSection() {
                   <div className="absolute top-1 left-7 w-32 h-26 rounded-xl bg-[#161822] border border-white/[0.18] p-2.5 shadow-2xl flex flex-col items-center justify-between z-10">
                     <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20 relative mt-0.5 bg-zinc-800">
                       <Image
-                        src="/images/avatar.jpg"
+                        src="/generated/coastal-polaroid.jpg"
                         alt="Avatar preview"
                         fill
                         className="object-cover"

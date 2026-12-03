@@ -21,7 +21,7 @@ export const INITIAL_PROFILE: Profile = {
   displayName: 'Younus Syed',
   headline: 'Software Engineer & Product Builder',
   bio: 'Building developer tools, exploring generative AI systems, and crafting high-performance personal web spaces. Welcome to my Webloom 🌱',
-  avatar: '/images/avatar.jpg',
+  avatar: '/generated/coastal-polaroid.jpg',
   coverImage: '/generated/villa-courtyard.jpg',
   location: 'San Francisco, CA',
   website: 'https://webloom.site/younus',

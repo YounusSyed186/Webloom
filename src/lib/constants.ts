@@ -46,4 +46,4 @@ export const RESERVED_USERNAMES = new Set([
   'favicon',
 ]);
 
-export const DEFAULT_AVATAR = '/images/avatar.jpg';
+export const DEFAULT_AVATAR = '/generated/coastal-polaroid.jpg';

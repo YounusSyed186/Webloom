@@ -366,7 +366,7 @@ export function ProfileRenderer({
                 <div>
                   {prod.coverImageUrl && (
                     <div className="relative w-full h-32 rounded-xl overflow-hidden mb-3 bg-zinc-800">
-                      <Image src={prod.coverImageUrl} alt={prod.title} fill className="object-cover group-hover:scale-105 transition-transform duration-300" />
+                      <Image src={prod.coverImageUrl} alt={prod.title} fill loading="eager" className="object-cover group-hover:scale-105 transition-transform duration-300" />
                     </div>
                   )}
                   <div className="flex items-center justify-between gap-2 mb-1.5">
@@ -543,7 +543,7 @@ export function ProfileRenderer({
           <div className="flex items-center gap-3.5 min-w-0 pr-2">
             {link.thumbnail ? (
               <div className="relative w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-zinc-800 border border-white/10">
-                <Image src={link.thumbnail} alt={link.title} fill className="object-cover" />
+                <Image src={link.thumbnail} alt={link.title} fill loading="eager" className="object-cover" />
               </div>
             ) : (
               <div className="p-2.5 rounded-xl bg-white/10 flex-shrink-0">
@@ -619,7 +619,7 @@ export function ProfileRenderer({
               <div>
                 {proj.image && (
                   <div className="relative w-full h-32 rounded-lg overflow-hidden mb-3 bg-zinc-800">
-                    <Image src={proj.image} alt={proj.title} fill className="object-cover" />
+                    <Image src={proj.image} alt={proj.title} fill loading="eager" className="object-cover" />
                   </div>
                 )}
                 <h3 className="text-sm font-bold">{proj.title}</h3>

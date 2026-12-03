@@ -19,7 +19,8 @@ import {
   Users,
   Calendar,
   Wand2,
-  ShieldCheck
+  ShieldCheck,
+  LifeBuoy
 } from 'lucide-react';
 import { useApp } from '@/lib/context/app-context';
 import { clsx } from 'clsx';
@@ -48,6 +49,7 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
     { label: 'Projects', href: '/dashboard/projects', icon: FolderGit2 },
     { label: 'Analytics', href: '/dashboard/analytics', icon: BarChart3 },
     { label: 'Settings', href: '/dashboard/settings', icon: Settings },
+    { label: 'Help & Support', href: '/dashboard/settings#support', icon: LifeBuoy },
     { label: 'Admin', href: '/admin', icon: ShieldCheck },
   ];
 

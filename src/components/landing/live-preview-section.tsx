@@ -117,7 +117,7 @@ export function LivePreviewSection() {
                   </span>
                   <div className="text-center space-y-2 py-4">
                     <div className="w-12 h-12 rounded-full overflow-hidden border border-white/[0.14] mx-auto shadow-md">
-                      <img src="/images/avatar.jpg" alt="Younus" className="w-full h-full object-cover" />
+                      <img src="/generated/coastal-polaroid.jpg" alt="Younus" className="w-full h-full object-cover" />
                     </div>
                     <h4 className="text-[15px] font-medium text-[#F4F3F0]">
                       Younus Syed

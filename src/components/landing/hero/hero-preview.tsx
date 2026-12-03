@@ -411,7 +411,7 @@ export function HeroPreview() {
                 style={{ borderColor: `${currentTheme.accentColor}80` }}
               >
                 <Image
-                  src="/images/avatar.jpg"
+                  src="/generated/coastal-polaroid.jpg"
                   alt="Alex Syed"
                   fill
                   className="object-cover"
