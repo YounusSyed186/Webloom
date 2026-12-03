@@ -369,7 +369,7 @@ export const INITIAL_PRODUCTS: Product[] = [
     priceUsd: 14,
     compareAtPriceInr: 1999,
     currency: 'INR',
-    coverImageUrl: 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=80',
+    coverImageUrl: '/generated/hero-workspace.jpg',
     downloadFileUrl: '/downloads/nextjs-saas-starter-v2.zip',
     isActive: true,
     inventoryCount: -1,

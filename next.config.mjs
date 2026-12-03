@@ -19,6 +19,24 @@ const nextConfig = {
   async headers() {
     return [
       {
+        source: '/dashboard/:path*',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'private, no-store, no-cache, must-revalidate',
+          },
+        ],
+      },
+      {
+        source: '/dashboard',
+        headers: [
+          {
+            key: 'Cache-Control',
+            value: 'private, no-store, no-cache, must-revalidate',
+          },
+        ],
+      },
+      {
         source: '/((?!_next/static|_next/image|favicon.ico|generated/).*)',
         headers: [
           {
