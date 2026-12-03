@@ -162,7 +162,7 @@ export function WebloomNavbar() {
 
           <button
             onClick={handleLogin}
-            className={`transition-colors px-1.5 py-1 font-medium ${
+            className={`transition-colors px-2 py-1 font-medium whitespace-nowrap shrink-0 ${
               isDark
                 ? 'text-[#DFD5C7] hover:text-white'
                 : 'text-[#221E1B] hover:text-black'
@@ -174,7 +174,7 @@ export function WebloomNavbar() {
           <MagneticWrapper strength={0.22}>
             <button
               onClick={handleSignup}
-              className={`inline-flex items-center justify-center gap-1.5 px-5 py-2 rounded-full text-[12px] font-medium shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-full text-[12px] font-medium shadow-sm transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98] whitespace-nowrap shrink-0 ${
                 isDark
                   ? 'bg-[#F4EFE6] hover:bg-white text-[#161310]'
                   : 'bg-[#181614] hover:bg-black text-[#FAF6EE]'
