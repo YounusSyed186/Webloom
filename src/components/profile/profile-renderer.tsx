@@ -66,6 +66,7 @@ interface ProfileRendererProps {
   socialLinks: SocialLink[];
   projects: Project[];
   appearance: AppearanceSettings;
+  previewDevice?: 'mobile' | 'tablet' | 'desktop';
   isPreview?: boolean;
   onShareClick?: () => void;
   onProductClick?: (productId: string) => void;
@@ -81,11 +82,14 @@ export function ProfileRenderer({
   socialLinks,
   projects,
   appearance,
+  previewDevice,
   isPreview = false,
   onShareClick,
   onProductClick,
   onBookingClick,
 }: ProfileRendererProps) {
+  const forceMobile = previewDevice === 'mobile';
+  const forceTablet = previewDevice === 'tablet';
   // Currency toggle state: INR (₹) or USD ($)
   const [currency, setCurrency] = useState<'INR' | 'USD'>('INR');
 
@@ -349,7 +353,7 @@ export function ProfileRenderer({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className={`grid grid-cols-1 ${forceMobile ? '' : 'sm:grid-cols-2'} gap-3`}>
           {activeProducts.map(prod => {
             const price = currency === 'INR' ? `₹${prod.priceInr}` : `$${prod.priceUsd}`;
             return (
@@ -605,7 +609,7 @@ export function ProfileRenderer({
             Featured Portfolio
           </h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className={`grid grid-cols-1 ${forceMobile ? '' : 'sm:grid-cols-2'} gap-3`}>
           {projects.map((proj) => (
             <div
               key={proj.id}
@@ -694,11 +698,11 @@ export function ProfileRenderer({
           color: appearance.cardTextColor || appearance.textColor || '#FFFFFF',
           backgroundColor: appearance.cardColor || 'rgba(24, 24, 27, 0.75)',
         }}
-        className="p-6 sm:p-8 border border-white/10 shadow-2xl backdrop-blur-md relative overflow-hidden"
+        className={`${forceMobile ? 'p-4' : 'p-5 sm:p-8'} border border-white/10 shadow-2xl backdrop-blur-md relative overflow-hidden`}
       >
-        <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
-          <div className="relative">
-            <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden ring-4 ring-white/15 shadow-2xl relative bg-zinc-800">
+        <div className={`flex flex-col ${forceMobile ? 'items-center text-center gap-4' : 'sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left'}`}>
+          <div className="relative shrink-0">
+            <div className={`${forceMobile ? 'w-20 h-20' : 'w-24 h-24 sm:w-28 sm:h-28'} rounded-2xl overflow-hidden ring-4 ring-white/15 shadow-2xl relative bg-zinc-800`}>
               {profile.avatar ? (
                 <Image src={profile.avatar} alt={profile.displayName} fill className="object-cover" priority />
               ) : (
@@ -714,9 +718,9 @@ export function ProfileRenderer({
             )}
           </div>
 
-          <div className="flex-1 space-y-2">
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
-              <h1 style={{ color: appearance.textColor || '#FFFFFF' }} className="text-2xl sm:text-3xl font-bold tracking-tight">
+          <div className="flex-1 min-w-0 w-full space-y-2">
+            <div className={`flex flex-wrap items-center ${forceMobile ? 'justify-center' : 'justify-center sm:justify-start'} gap-2`}>
+              <h1 style={{ color: appearance.textColor || '#FFFFFF' }} className={`${forceMobile ? 'text-xl' : 'text-2xl sm:text-3xl'} font-bold tracking-tight break-words`}>
                 {profile.displayName}
               </h1>
               <span className="font-mono text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
@@ -736,7 +740,7 @@ export function ProfileRenderer({
             )}
 
             {socialLinks.length > 0 && (
-              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-2">
+              <div className={`flex flex-wrap items-center ${forceMobile ? 'justify-center' : 'justify-center sm:justify-start'} gap-2 pt-2`}>
                 {socialLinks.map(s => (
                   <a
                     key={s.id}
@@ -755,9 +759,9 @@ export function ProfileRenderer({
       </div>
 
       {/* Responsive Bento Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className={`grid grid-cols-1 ${forceMobile ? 'gap-3' : 'md:grid-cols-2 lg:grid-cols-3 gap-4'}`}>
         {/* Bento Item: Newsletter Magnet (Full Width or 2-col) */}
-        <div className="md:col-span-2">
+        <div className={forceMobile ? 'col-span-1 min-w-0' : 'md:col-span-2 min-w-0'}>
           {renderNewsletterCard()}
         </div>
 
@@ -768,7 +772,7 @@ export function ProfileRenderer({
             color: appearance.cardTextColor || appearance.textColor || '#FFFFFF',
             backgroundColor: appearance.cardColor || 'rgba(24, 24, 27, 0.75)',
           }}
-          className="border border-white/10 p-5 flex flex-col justify-between shadow-md text-left"
+          className="border border-white/10 p-5 flex flex-col justify-between shadow-md text-left min-w-0"
         >
           <div>
             <div className="flex items-center gap-2 mb-2 text-amber-400">
@@ -787,34 +791,34 @@ export function ProfileRenderer({
 
         {/* Bento Item: Digital Products (2 Cols) */}
         {activeProducts.length > 0 && (
-          <div className="md:col-span-2">
+          <div className={forceMobile ? 'col-span-1 min-w-0' : 'md:col-span-2 min-w-0'}>
             {renderProductsSection()}
           </div>
         )}
 
         {/* Bento Item: Bookings */}
         {activeServices.length > 0 && (
-          <div className={activeProducts.length > 0 ? 'md:col-span-1' : 'md:col-span-2'}>
+          <div className={forceMobile ? 'col-span-1 min-w-0' : (activeProducts.length > 0 ? 'md:col-span-1 min-w-0' : 'md:col-span-2 min-w-0')}>
             {renderBookingsSection()}
           </div>
         )}
 
         {/* Bento Item: Polymorphic Blocks */}
         {activeBlocks.length > 0 && (
-          <div className="md:col-span-3">
+          <div className={forceMobile ? 'col-span-1 min-w-0' : 'md:col-span-3 min-w-0'}>
             {renderBlocksStack()}
           </div>
         )}
 
         {/* Bento Item: Links */}
-        <div className="md:col-span-3">
+        <div className={forceMobile ? 'col-span-1 min-w-0' : 'md:col-span-3 min-w-0'}>
           <div className="text-left mb-2 px-1 flex items-center gap-2">
             <ExternalLink className="w-4 h-4 text-amber-400" />
             <h2 style={{ color: appearance.textColor || '#FFFFFF' }} className="text-xs font-bold uppercase tracking-wider opacity-90">
               Essential Bookmarks
             </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <div className={`grid grid-cols-1 ${forceMobile ? 'gap-2.5' : 'sm:grid-cols-2 lg:grid-cols-3 gap-3'}`}>
             {activeLinks.map(link => (
               <div
                 key={link.id}
@@ -838,7 +842,7 @@ export function ProfileRenderer({
 
         {/* Bento Item: Projects */}
         {projects.length > 0 && (
-          <div className="md:col-span-3">
+          <div className={forceMobile ? 'col-span-1 min-w-0' : 'md:col-span-3 min-w-0'}>
             {renderProjectsSection()}
           </div>
         )}
@@ -878,18 +882,18 @@ export function ProfileRenderer({
   // =========================================================================
   const renderEditorialLayout = () => (
     <div className="w-full max-w-5xl">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div className={`grid grid-cols-1 ${forceMobile || forceTablet ? 'gap-6' : 'md:grid-cols-12 gap-8'} items-start`}>
         {/* Left Sticky Profile Card on Desktop */}
-        <div className="md:col-span-5 md:sticky md:top-8 self-start space-y-6">
+        <div className={`${forceMobile || forceTablet ? 'col-span-1 space-y-5' : 'md:col-span-5 md:sticky md:top-8 self-start space-y-6'} min-w-0`}>
           <div
             style={{
               borderRadius: appearance.buttonRadius || '24px',
               color: appearance.cardTextColor || appearance.textColor || '#FFFFFF',
               backgroundColor: appearance.cardColor || 'rgba(24, 24, 27, 0.75)',
             }}
-            className="p-6 border border-white/10 shadow-xl backdrop-blur-md"
+            className={`${forceMobile ? 'p-4' : 'p-6'} border border-white/10 shadow-xl backdrop-blur-md`}
           >
-            {renderProfileHeader(true)}
+            {renderProfileHeader(!forceMobile && !forceTablet)}
             <div className="mt-6 pt-4 border-t border-white/10 space-y-2">
               <button
                 onClick={() => {
@@ -907,7 +911,7 @@ export function ProfileRenderer({
         </div>
 
         {/* Right Scrollable Column */}
-        <div className="md:col-span-7 space-y-6">
+        <div className={`${forceMobile || forceTablet ? 'col-span-1 space-y-5' : 'md:col-span-7 space-y-6'} min-w-0`}>
           <div id="editorial-store">
             {renderProductsSection()}
           </div>
@@ -972,7 +976,7 @@ export function ProfileRenderer({
   return (
     <div
       style={bgStyle}
-      className={`min-h-full w-full transition-all duration-300 ${getFontFamily()} relative flex flex-col items-center p-4 sm:p-6 md:p-8 selection:bg-white/20`}
+      className={`min-h-full w-full overflow-x-hidden transition-all duration-300 ${getFontFamily()} relative flex flex-col items-center ${forceMobile ? 'p-3.5' : 'p-4 sm:p-6 md:p-8'} selection:bg-white/20`}
     >
       {/* Top action: Share */}
       <div className="w-full max-w-5xl flex justify-end mb-4">

@@ -80,13 +80,13 @@ export default function AppearancePage() {
   ];
 
   const fonts: { id: FontChoice; label: string; sample: string; css: string }[] = [
-    { id: 'Geist', label: 'Geist (Modern Sans)', sample: 'Aa Bb Gg 123', css: 'font-sans' },
-    { id: 'Inter', label: 'Inter (Clean Neutral)', sample: 'Aa Bb Gg 123', css: 'font-sans' },
-    { id: 'Plus Jakarta Sans', label: 'Plus Jakarta (Geometric)', sample: 'Aa Bb Gg 123', css: 'font-sans' },
-    { id: 'Manrope', label: 'Manrope (Contemporary)', sample: 'Aa Bb Gg 123', css: 'font-sans' },
-    { id: 'DM Sans', label: 'DM Sans (Friendly Tech)', sample: 'Aa Bb Gg 123', css: 'font-sans' },
-    { id: 'Space Grotesk', label: 'Space Grotesk (Brutalist Code)', sample: 'Aa Bb Gg 123', css: 'font-mono' },
-    { id: 'Playfair Display', label: 'Newsreader / Serif (Editorial)', sample: 'Aa Bb Gg 123', css: 'font-serif' },
+    { id: 'Geist', label: 'Geist (Modern Sans)', sample: 'Aa Bb Gg 123', css: 'font-geist' },
+    { id: 'Inter', label: 'Inter (Clean Neutral)', sample: 'Aa Bb Gg 123', css: 'font-inter' },
+    { id: 'Plus Jakarta Sans', label: 'Plus Jakarta (Geometric)', sample: 'Aa Bb Gg 123', css: 'font-jakarta' },
+    { id: 'Manrope', label: 'Manrope (Contemporary)', sample: 'Aa Bb Gg 123', css: 'font-manrope' },
+    { id: 'DM Sans', label: 'DM Sans (Friendly Tech)', sample: 'Aa Bb Gg 123', css: 'font-dmsans' },
+    { id: 'Space Grotesk', label: 'Space Grotesk (Brutalist Code)', sample: 'Aa Bb Gg 123', css: 'font-space' },
+    { id: 'Playfair Display', label: 'Playfair / Editorial Serif', sample: 'Aa Bb Gg 123', css: 'font-playfair' },
   ];
 
   const buttonStyles: { id: ButtonStyle; label: string; previewClass: string }[] = [

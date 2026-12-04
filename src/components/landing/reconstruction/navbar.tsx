@@ -53,12 +53,12 @@ export function WebloomNavbar() {
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 select-none ${
+      className={`fixed top-0 inset-x-0 z-50 h-[72px] transition-colors duration-200 select-none ${
         scrolled
           ? isDark
-            ? 'bg-[#161310]/92 backdrop-blur-md border-b border-[#332B23]/85 shadow-[0_4px_20px_rgba(0,0,0,0.35)] h-16'
-            : 'bg-[#FAF6EE]/92 backdrop-blur-md border-b border-[#E4D8C5]/75 shadow-[0_4px_20px_rgba(38,28,18,0.05)] h-16'
-          : 'bg-transparent h-[72px]'
+            ? 'bg-[#161310]/95 border-b border-[#332B23]/85 shadow-[0_4px_20px_rgba(0,0,0,0.35)]'
+            : 'bg-[#FAF6EE]/95 border-b border-[#E4D8C5]/75 shadow-[0_4px_20px_rgba(38,28,18,0.05)]'
+          : 'bg-transparent'
       }`}
     >
       <div

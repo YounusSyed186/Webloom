@@ -227,6 +227,7 @@ export function LivePreview() {
               socialLinks={socialLinks}
               projects={projects}
               appearance={appearance}
+              previewDevice={deviceMode}
               isPreview
             />
           </div>

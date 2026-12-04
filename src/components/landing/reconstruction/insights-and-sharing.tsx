@@ -314,11 +314,8 @@ export function InsightsAndSharingReconstructed() {
                           isDark ? 'bg-[#2C241D]' : 'bg-[#EAE0CE]'
                         }`}
                       >
-                        <motion.div
-                          initial={{ width: '12%' }}
-                          whileInView={{ width: ref.pct }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.85, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                        <div
+                          style={{ width: ref.pct }}
                           className={`h-full rounded-full ${
                             isDark ? ref.darkColor : ref.color
                           }`}
