@@ -161,7 +161,7 @@ export const THEME_PRESETS: Record<ThemePreset, ThemeConfig> = {
   },
   glass: {
     id: 'glass',
-    name: 'Frosted Glassmorphism',
+    name: 'Frosted Glass',
     description: 'Modern translucent frost layer with 21st.dev blur and specular reflections',
     backgroundType: 'gradient',
     backgroundColor: '#0F172A',

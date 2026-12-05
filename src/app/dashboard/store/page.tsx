@@ -15,7 +15,8 @@ import {
   EyeOff,
   ExternalLink,
   CheckCircle2,
-  X
+  X,
+  Edit3
 } from 'lucide-react';
 import { useApp } from '@/lib/context/app-context';
 import { LinkedTreeStore } from '@/lib/storage';
@@ -30,6 +31,7 @@ export default function StoreManagementPage() {
 
   const [activeTab, setActiveTab] = useState<'products' | 'orders'>('products');
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
 
   // New product form
   const [title, setTitle] = useState('');
@@ -44,10 +46,42 @@ export default function StoreManagementPage() {
   const totalSales = products.reduce((acc, p) => acc + (p.salesCount || 0), 0);
   const avgOrderValue = totalSales > 0 ? Math.round(totalRevenue / totalSales) : 0;
 
+  const openEditProduct = (p: Product) => {
+    setEditingProduct(p);
+    setTitle(p.title);
+    setDescription(p.description || '');
+    setProductType(p.productType);
+    setPriceInr(String(p.priceInr));
+    setPriceUsd(String(p.priceUsd));
+    setCoverImageUrl(p.coverImageUrl || '');
+    setDownloadFileUrl(p.downloadFileUrl || '');
+    setIsAddModalOpen(true);
+  };
+
   const handleCreateProduct = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim()) {
       toastError('Please enter a product title.');
+      return;
+    }
+
+    if (editingProduct) {
+      updateProduct(editingProduct.id, {
+        title: title.trim(),
+        description: description.trim(),
+        productType,
+        priceInr: Number(priceInr) || 499,
+        priceUsd: Number(priceUsd) || 7,
+        coverImageUrl: coverImageUrl.trim() || '/generated/villa-courtyard.jpg',
+        downloadFileUrl: downloadFileUrl.trim() || '/downloads/sample-package.zip',
+      });
+      setEditingProduct(null);
+      setIsAddModalOpen(false);
+      setTitle('');
+      setDescription('');
+      setCoverImageUrl('');
+      setDownloadFileUrl('');
+      success(`Product "${title.trim()}" updated!`);
       return;
     }
 
@@ -231,6 +265,17 @@ export default function StoreManagementPage() {
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
+                    onClick={() => openEditProduct(p)}
+                    title="Edit product"
+                    className={clsx(
+                      "p-1.5 rounded-lg border transition-colors",
+                      isDark ? "border-[#332B23] hover:bg-[#28211B]" : "border-[#EAE2D3] hover:bg-[#FAF6EE]"
+                    )}
+                  >
+                    <Edit3 className="w-3.5 h-3.5" />
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => handleToggleProduct(p.id)}
                     title={p.isActive ? "Hide product" : "Make visible"}
                     className={clsx(
@@ -335,8 +380,8 @@ export default function StoreManagementPage() {
               )}
             >
               <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-                <h3 className="font-serif font-bold text-lg">Create Storefront Product</h3>
-                <button onClick={() => setIsAddModalOpen(false)} className="p-1 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors">
+                <h3 className="font-serif font-bold text-lg">{editingProduct ? 'Edit Storefront Product' : 'Create Storefront Product'}</h3>
+                <button onClick={() => { setIsAddModalOpen(false); setEditingProduct(null); }} className="p-1 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -389,10 +434,10 @@ export default function StoreManagementPage() {
                 <div>
                   <label className="block text-xs font-semibold mb-1 opacity-80">Cover Image URL</label>
                   <input
-                    type="url"
+                    type="text"
                     value={coverImageUrl}
                     onChange={(e) => setCoverImageUrl(e.target.value)}
-                    placeholder="https://images.unsplash.com/photo-..."
+                    placeholder="/generated/villa-courtyard.jpg or https://..."
                     className={clsx("w-full px-3 py-2 text-xs rounded-lg border focus:outline-none focus:ring-1 focus:ring-amber-500", isDark ? "bg-[#241E19] border-[#382F26]" : "bg-white border-[#DDD2BF]")}
                   />
                 </div>
@@ -411,7 +456,7 @@ export default function StoreManagementPage() {
                 <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
                   <button
                     type="button"
-                    onClick={() => setIsAddModalOpen(false)}
+                    onClick={() => { setIsAddModalOpen(false); setEditingProduct(null); }}
                     className="px-4 py-2 rounded-lg text-xs font-semibold border border-neutral-300 dark:border-neutral-700 hover:opacity-80"
                   >
                     Cancel
@@ -420,7 +465,7 @@ export default function StoreManagementPage() {
                     type="submit"
                     className="px-4 py-2 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition-colors"
                   >
-                    Publish to Store
+                    {editingProduct ? 'Save Changes' : 'Publish to Store'}
                   </button>
                 </div>
               </form>

@@ -1166,6 +1166,16 @@ export class LinkedTreeStore {
       }));
       if (records.length > 0) {
         await supabase.from('links').upsert(records);
+        const keepIds = records.map(r => r.id).filter(Boolean) as string[];
+        if (keepIds.length > 0) {
+          await supabase
+            .from('links')
+            .delete()
+            .eq('profile_id', profileId)
+            .not('id', 'in', `(${keepIds.join(',')})`);
+        }
+      } else {
+        await supabase.from('links').delete().eq('profile_id', profileId);
       }
     } catch {}
   }
@@ -1182,6 +1192,16 @@ export class LinkedTreeStore {
       }));
       if (records.length > 0) {
         await supabase.from('social_links').upsert(records);
+        const keepIds = records.map(r => r.id).filter(Boolean) as string[];
+        if (keepIds.length > 0) {
+          await supabase
+            .from('social_links')
+            .delete()
+            .eq('profile_id', profileId)
+            .not('id', 'in', `(${keepIds.join(',')})`);
+        }
+      } else {
+        await supabase.from('social_links').delete().eq('profile_id', profileId);
       }
     } catch {}
   }
@@ -1204,6 +1224,16 @@ export class LinkedTreeStore {
       }));
       if (records.length > 0) {
         await supabase.from('projects').upsert(records);
+        const keepIds = records.map(r => r.id).filter(Boolean) as string[];
+        if (keepIds.length > 0) {
+          await supabase
+            .from('projects')
+            .delete()
+            .eq('profile_id', profileId)
+            .not('id', 'in', `(${keepIds.join(',')})`);
+        }
+      } else {
+        await supabase.from('projects').delete().eq('profile_id', profileId);
       }
     } catch {}
   }

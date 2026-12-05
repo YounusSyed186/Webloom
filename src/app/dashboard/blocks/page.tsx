@@ -19,7 +19,8 @@ import {
   Link as LinkIcon,
   Minus,
   Check,
-  X
+  X,
+  Edit3
 } from 'lucide-react';
 import { useApp } from '@/lib/context/app-context';
 import { LinkedTreeStore } from '@/lib/storage';
@@ -31,6 +32,7 @@ export default function BlocksManagementPage() {
   const { profile, blocks, setBlocks, addBlock, updateBlock, deleteBlock, reorderBlocks, themeMode } = useApp();
   const { success, error: toastError } = useToast();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [editingBlock, setEditingBlock] = useState<PageBlock | null>(null);
   const [selectedType, setSelectedType] = useState<BlockType>('heading');
   const [newTitle, setNewTitle] = useState('');
   const [newSubtitle, setNewSubtitle] = useState('');
@@ -77,6 +79,17 @@ export default function BlocksManagementPage() {
     success('Block deleted');
   };
 
+  const openEditBlockModal = (block: PageBlock) => {
+    setEditingBlock(block);
+    setSelectedType(block.blockType);
+    setNewTitle(block.title || '');
+    setNewSubtitle(block.subtitle || '');
+    setNewPrice(String(block.config?.priceInr ?? '999'));
+    setNewDuration(String(block.config?.durationMinutes ?? '45'));
+    setNewButtonText(block.config?.buttonText || 'Get Started');
+    setIsAddModalOpen(true);
+  };
+
   const handleCreateBlock = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newTitle.trim() && selectedType !== 'divider') {
@@ -99,6 +112,21 @@ export default function BlocksManagementPage() {
     } else if (selectedType === 'newsletter') {
       config.placeholder = 'Enter your email...';
       config.buttonText = newButtonText || 'Subscribe';
+    }
+
+    if (editingBlock) {
+      updateBlock(editingBlock.id, {
+        blockType: selectedType,
+        title: selectedType === 'divider' ? 'Divider' : newTitle.trim(),
+        subtitle: newSubtitle.trim(),
+        config,
+      });
+      setEditingBlock(null);
+      setIsAddModalOpen(false);
+      setNewTitle('');
+      setNewSubtitle('');
+      success(`Updated ${selectedType} block!`);
+      return;
     }
 
     addBlock({
@@ -289,6 +317,17 @@ export default function BlocksManagementPage() {
                 </button>
                 <button
                   type="button"
+                  onClick={() => openEditBlockModal(block)}
+                  title="Edit block"
+                  className={clsx(
+                    "min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg border transition-colors",
+                    isDark ? "border-[#332B23] hover:bg-[#28211B]" : "border-[#EAE2D3] hover:bg-[#FAF6EE]"
+                  )}
+                >
+                  <Edit3 className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
                   onClick={() => handleDelete(block.id)}
                   title="Delete block"
                   className="min-w-[38px] min-h-[38px] sm:min-w-0 sm:min-h-0 flex items-center justify-center p-2 sm:p-1.5 rounded-lg border border-red-200 dark:border-red-900/40 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
@@ -317,9 +356,9 @@ export default function BlocksManagementPage() {
               )}
             >
               <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-                <h3 className="font-serif font-bold text-lg">Add New Modular Block</h3>
+                <h3 className="font-serif font-bold text-lg">{editingBlock ? 'Edit Modular Block' : 'Add New Modular Block'}</h3>
                 <button
-                  onClick={() => setIsAddModalOpen(false)}
+                  onClick={() => { setIsAddModalOpen(false); setEditingBlock(null); }}
                   className="p-1 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors"
                 >
                   <X className="w-4 h-4" />
@@ -453,7 +492,7 @@ export default function BlocksManagementPage() {
                 <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
                   <button
                     type="button"
-                    onClick={() => setIsAddModalOpen(false)}
+                    onClick={() => { setIsAddModalOpen(false); setEditingBlock(null); }}
                     className="px-4 py-2 rounded-lg text-xs font-semibold border border-neutral-300 dark:border-neutral-700 hover:opacity-80"
                   >
                     Cancel
@@ -462,7 +501,7 @@ export default function BlocksManagementPage() {
                     type="submit"
                     className="px-4 py-2 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition-colors"
                   >
-                    Add Block
+                    {editingBlock ? 'Save Changes' : 'Add Block'}
                   </button>
                 </div>
               </form>

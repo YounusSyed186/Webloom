@@ -218,18 +218,29 @@ export function LivePreview() {
 
           {/* Screen Content */}
           <div className="flex-1 overflow-y-auto pt-4 scrollbar-none">
-            <ProfileRenderer
-              profile={profile}
-              links={links}
-              blocks={blocks}
-              products={products}
-              services={services}
-              socialLinks={socialLinks}
-              projects={projects}
-              appearance={appearance}
-              previewDevice={deviceMode}
-              isPreview
-            />
+            <div
+              style={
+                deviceMode === 'desktop'
+                  ? { width: '920px', zoom: 0.39 }
+                  : deviceMode === 'tablet'
+                  ? { width: '680px', zoom: 0.52 }
+                  : undefined
+              }
+              className="min-h-full"
+            >
+              <ProfileRenderer
+                profile={profile}
+                links={links}
+                blocks={blocks}
+                products={products}
+                services={services}
+                socialLinks={socialLinks}
+                projects={projects}
+                appearance={appearance}
+                previewDevice={deviceMode}
+                isPreview
+              />
+            </div>
           </div>
         </div>
       </div>

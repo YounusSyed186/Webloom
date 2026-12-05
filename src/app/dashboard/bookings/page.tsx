@@ -13,7 +13,10 @@ import {
   DollarSign,
   User,
   Trash2,
-  X
+  X,
+  Edit3,
+  Eye,
+  EyeOff
 } from 'lucide-react';
 import { useApp } from '@/lib/context/app-context';
 import { LinkedTreeStore } from '@/lib/storage';
@@ -30,6 +33,7 @@ export default function BookingsManagementPage() {
   const [services, setServices] = useState<Service[]>([]);
   const [activeTab, setActiveTab] = useState<'bookings' | 'services'>('bookings');
   const [isAddServiceModalOpen, setIsAddServiceModalOpen] = useState(false);
+  const [editingService, setEditingService] = useState<Service | null>(null);
 
   // New service form
   const [serviceTitle, setServiceTitle] = useState('');
@@ -60,10 +64,57 @@ export default function BookingsManagementPage() {
     }
   };
 
+  const openEditService = (srv: Service) => {
+    setEditingService(srv);
+    setServiceTitle(srv.title);
+    setServiceDesc(srv.description || '');
+    setDurationMinutes(String(srv.durationMinutes));
+    setPriceInr(String(srv.priceInr));
+    setMeetingUrl(srv.meetingUrl || 'https://meet.google.com/call-link');
+    setIsAddServiceModalOpen(true);
+  };
+
+  const handleToggleService = (id: string) => {
+    const updated = services.map((s) => (s.id === id ? { ...s, isActive: !s.isActive } : s));
+    LinkedTreeStore.setServices(updated, profile?.id);
+    setServices(updated);
+    success('Service visibility updated');
+  };
+
+  const handleDeleteService = (id: string) => {
+    const updated = services.filter((s) => s.id !== id);
+    LinkedTreeStore.setServices(updated, profile?.id);
+    setServices(updated);
+    success('Service removed');
+  };
+
   const handleCreateService = (e: React.FormEvent) => {
     e.preventDefault();
     if (!serviceTitle.trim()) {
       toastError('Please enter a service title.');
+      return;
+    }
+
+    if (editingService) {
+      const updated = services.map((s) =>
+        s.id === editingService.id
+          ? {
+              ...s,
+              title: serviceTitle.trim(),
+              description: serviceDesc.trim(),
+              durationMinutes: Number(durationMinutes) || 30,
+              priceInr: Number(priceInr) || 999,
+              meetingUrl: meetingUrl.trim(),
+            }
+          : s
+      );
+      LinkedTreeStore.setServices(updated, profile?.id);
+      setServices(updated);
+      setEditingService(null);
+      setIsAddServiceModalOpen(false);
+      setServiceTitle('');
+      setServiceDesc('');
+      success(`Service "${serviceTitle.trim()}" updated!`);
       return;
     }
 
@@ -292,10 +343,45 @@ export default function BookingsManagementPage() {
                 )}
               </div>
 
-              <div className="flex items-center gap-2">
-                <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/40">
-                  Active in Bio
+              <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+                <span className={clsx(
+                  "px-2.5 py-1 rounded-full text-xs font-semibold border",
+                  srv.isActive !== false
+                    ? "bg-emerald-50 dark:bg-emerald-950/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/40"
+                    : "bg-neutral-100 dark:bg-neutral-800 text-neutral-500 border-neutral-300 dark:border-neutral-700"
+                )}>
+                  {srv.isActive !== false ? 'Active in Bio' : 'Hidden'}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => openEditService(srv)}
+                  title="Edit service"
+                  className={clsx(
+                    "p-1.5 rounded-lg border transition-colors",
+                    isDark ? "border-[#332B23] hover:bg-[#28211B]" : "border-[#EAE2D3] hover:bg-[#FAF6EE]"
+                  )}
+                >
+                  <Edit3 className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleToggleService(srv.id)}
+                  title={srv.isActive !== false ? "Hide service" : "Show service"}
+                  className={clsx(
+                    "p-1.5 rounded-lg border transition-colors",
+                    isDark ? "border-[#332B23] hover:bg-[#28211B]" : "border-[#EAE2D3] hover:bg-[#FAF6EE]"
+                  )}
+                >
+                  {srv.isActive !== false ? <Eye className="w-3.5 h-3.5" /> : <EyeOff className="w-3.5 h-3.5" />}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleDeleteService(srv.id)}
+                  title="Delete service"
+                  className="p-1.5 rounded-lg border border-red-200 dark:border-red-900/40 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                >
+                  <Trash2 className="w-3.5 h-3.5" />
+                </button>
               </div>
             </div>
           ))}
@@ -316,8 +402,8 @@ export default function BookingsManagementPage() {
               )}
             >
               <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800 mb-4">
-                <h3 className="font-serif font-bold text-lg">Create Consultation Service</h3>
-                <button onClick={() => setIsAddServiceModalOpen(false)} className="p-1 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors">
+                <h3 className="font-serif font-bold text-lg">{editingService ? 'Edit Consultation Service' : 'Create Consultation Service'}</h3>
+                <button onClick={() => { setIsAddServiceModalOpen(false); setEditingService(null); }} className="p-1 rounded-lg hover:bg-neutral-200 dark:hover:bg-neutral-800 transition-colors">
                   <X className="w-4 h-4" />
                 </button>
               </div>
@@ -381,7 +467,7 @@ export default function BookingsManagementPage() {
                 <div className="flex justify-end gap-2 pt-3 border-t border-neutral-200 dark:border-neutral-800">
                   <button
                     type="button"
-                    onClick={() => setIsAddServiceModalOpen(false)}
+                    onClick={() => { setIsAddServiceModalOpen(false); setEditingService(null); }}
                     className="px-4 py-2 rounded-lg text-xs font-semibold border border-neutral-300 dark:border-neutral-700 hover:opacity-80"
                   >
                     Cancel
@@ -390,7 +476,7 @@ export default function BookingsManagementPage() {
                     type="submit"
                     className="px-4 py-2 rounded-lg text-xs font-semibold bg-amber-500 hover:bg-amber-600 text-white transition-colors"
                   >
-                    Save Service
+                    {editingService ? 'Save Changes' : 'Save Service'}
                   </button>
                 </div>
               </form>

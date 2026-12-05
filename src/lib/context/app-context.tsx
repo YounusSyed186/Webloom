@@ -558,7 +558,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setProjectsState(prev => {
       const newProj: Project = {
         ...projectData,
-        id: `proj_${Date.now()}`,
+        id: typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID() : `proj_${Date.now()}`,
         profileId: profile.id,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),

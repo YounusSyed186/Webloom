@@ -175,6 +175,11 @@ export function ProfileRenderer({
     }
   };
 
+  const isLightTheme = (() => {
+    const c = (appearance.textColor || '').trim().toLowerCase();
+    return c === '#111827' || c === '#18181b' || c === '#1f1a16' || c === '#000000' || c === '#09090b' || c === '#1c1917' || appearance.theme === 'paper' || appearance.theme === 'mono';
+  })();
+
   // Font family selector class
   const getFontFamily = () => {
     switch (appearance.font) {
@@ -437,13 +442,13 @@ export function ProfileRenderer({
                 className="group border border-white/10 hover:border-emerald-400/40 p-4 transition-all duration-200 cursor-pointer shadow-md flex items-center justify-between gap-4 hover:-translate-y-0.5"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-medium font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 flex items-center gap-1 border border-emerald-500/25">
-                      <Clock className="w-3 h-3" />
+                  <div className="flex flex-wrap items-center gap-1.5 mb-1">
+                    <span className="text-[10px] font-medium font-mono px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 flex items-center gap-1 border border-emerald-500/25 whitespace-nowrap shrink-0">
+                      <Clock className="w-3 h-3 shrink-0" />
                       {srv.durationMinutes} mins
                     </span>
-                    <span className="text-[10px] font-medium font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 flex items-center gap-1 border border-blue-500/25">
-                      <VideoIcon className="w-3 h-3" />
+                    <span className="text-[10px] font-medium font-mono px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-500 flex items-center gap-1 border border-blue-500/25 whitespace-nowrap shrink-0">
+                      <VideoIcon className="w-3 h-3 shrink-0" />
                       Google Meet
                     </span>
                   </div>
@@ -480,12 +485,12 @@ export function ProfileRenderer({
       }}
       className="w-full border border-white/10 p-4 sm:p-5 text-left shadow-lg relative overflow-hidden"
     >
-      <div className="flex items-center justify-between mb-2">
-        <div className="flex items-center gap-2">
-          <Mail className="w-4 h-4 text-amber-400" />
-          <span className="text-xs font-bold uppercase tracking-wider opacity-90">Newsletter & Updates</span>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <Mail className={`w-4 h-4 shrink-0 ${isLightTheme ? 'text-amber-600' : 'text-amber-400'}`} />
+          <span className="text-xs font-bold uppercase tracking-wider opacity-90 truncate">Newsletter & Updates</span>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300">
+        <span className={`text-[10px] font-mono px-2 py-0.5 rounded-full whitespace-nowrap shrink-0 ${isLightTheme ? 'bg-amber-500/15 text-amber-800 border border-amber-500/25' : 'bg-amber-400/20 text-amber-300'}`}>
           ✨ 1,200+ Readers
         </span>
       </div>
@@ -502,19 +507,23 @@ export function ProfileRenderer({
         </div>
       ) : (
         <form onSubmit={handleNewsletterSubmit} className="space-y-2">
-          <div className="flex gap-2">
+          <div className="flex gap-2 w-full">
             <input
               type="email"
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="Enter your email..."
               required
-              className="flex-1 bg-white/10 border border-white/15 rounded-xl px-3 py-2 text-xs text-white placeholder:text-white/40 focus:outline-none focus:ring-1 focus:ring-amber-400 transition-all"
+              className={`flex-1 min-w-0 w-full rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-1 focus:ring-amber-400 transition-all border ${
+                isLightTheme
+                  ? 'bg-black/5 border-black/15 text-zinc-900 placeholder:text-zinc-500'
+                  : 'bg-white/10 border-white/15 text-white placeholder:text-white/40'
+              }`}
             />
             <button
               type="submit"
               disabled={newsletterLoading}
-              className="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-semibold text-xs transition-all shadow-xs disabled:opacity-50 flex items-center gap-1.5"
+              className="shrink-0 px-3.5 sm:px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-black font-semibold text-xs transition-all shadow-xs disabled:opacity-50 flex items-center gap-1.5 whitespace-nowrap"
             >
               {newsletterLoading ? 'Joining...' : 'Subscribe'}
             </button>
@@ -860,10 +869,10 @@ export function ProfileRenderer({
       {/* Featured Products Prominent Hero */}
       <div className="bg-amber-500/10 border border-amber-500/20 rounded-3xl p-5 sm:p-6 text-left">
         <div className="flex items-center gap-2 mb-1">
-          <Store className="w-5 h-5 text-amber-400" />
-          <h2 className="text-sm sm:text-base font-bold text-amber-300">Creator Official Digital Storefront</h2>
+          <Store className={`w-5 h-5 ${isLightTheme ? 'text-amber-600' : 'text-amber-400'}`} />
+          <h2 className={`text-sm sm:text-base font-bold ${isLightTheme ? 'text-amber-800' : 'text-amber-300'}`}>Creator Official Digital Storefront</h2>
         </div>
-        <p className="text-xs opacity-80 mb-4 max-w-lg">
+        <p style={{ color: appearance.textColor || '#FFFFFF' }} className="text-xs opacity-80 mb-4 max-w-lg">
           Explore exclusive digital products, course downloads, and templates. Secure instant fulfillment.
         </p>
         {renderProductsSection()}
@@ -983,7 +992,11 @@ export function ProfileRenderer({
         {onShareClick && (
           <button
             onClick={onShareClick}
-            className="p-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/10 backdrop-blur-md text-white transition-all shadow-sm active:scale-90"
+            className={`p-2.5 rounded-full border backdrop-blur-md transition-all shadow-sm active:scale-90 ${
+              isLightTheme
+                ? 'bg-black/5 hover:bg-black/10 border-black/15 text-zinc-900'
+                : 'bg-white/10 hover:bg-white/20 border-white/10 text-white'
+            }`}
             title="Share profile"
           >
             <Share2 className="w-4 h-4" />
